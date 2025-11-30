@@ -1,0 +1,21 @@
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, declarative_base
+from app.core.config import settings
+
+# Engine conectado ao Postgres
+engine = create_engine(settings.DATABASE_URL, echo=True)
+
+# Factory de sessão
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+# Base para os models
+Base = declarative_base()
+
+
+# Dependência de sessão para FastAPI
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

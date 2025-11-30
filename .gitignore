@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# venv
+.venv/
+.env
+
+# FastAPI
+*.db
+*.sqlite
+
+# Alembic
+alembic/__pycache__/
+
+# VSCode
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
